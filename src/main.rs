@@ -2,6 +2,7 @@ use clap::{Parser, arg};
 use tracing::Level;
 
 mod day1;
+mod day2;
 
 #[derive(Parser)]
 struct Cli {
@@ -19,4 +20,5 @@ fn main() {
     tracing_subscriber::fmt().with_max_level(level).init();
 
     day1::run();
+    day2::run();
 }

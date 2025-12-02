@@ -57,14 +57,18 @@ pub(crate) fn part2(data: &str) -> usize {
             )
         })
         .for_each(|(dir, count)| {
+            // Full rotations
             let mut overflows = count / 100;
             if pos == 0 {
+                // We were already at 0 so don't count this overflow
             } else if (pos - count as isize % 100 <= 0 && dir == "L")
                 || (count as isize % 100 + pos >= 100 && dir == "R")
             {
+                // Remainder took us over 0 in one direction or the other
                 overflows += 1;
             }
 
+            // Update position to sync
             rotate(&mut pos, dir, count);
             debug!(
                 "Rotated {}{} to position {}, overflows {}",
